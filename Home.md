@@ -20,14 +20,18 @@ QUANT, Question Answering Benchmark Curator, a tool that supports developers and
 
 # **How to Curate a Question** 
 1. These are rules to get correct value for each attribute if SPARQL is already correct in the sense it returns results from current endpoint.
-* Answer Type
-Answer Type is used to describe data type of Answer from Current Endpoint’s value. There are 5 possibilities data type of it i.e. Boolean, Date, Number, Resource, and String. Here are sample value of each data type:
-* Aggregation
-* Hybrid
-* Onlydbo
-* Out of Scope
-* Multilingual Keywords
-* Multilingual Question
+* Answer Type, is used to describe data type of Answer from Current Endpoint’s value. There are 5 possibilities data type of it i.e. Boolean, Date, Number, Resource, and String. Here are sample value of each data type:
+   - Boolean	: true, false
+   - Date	: 1957-03-25
+   - Number	: 17, 1.0363E11
+   - Resource	: http://dbpedia.org/resource/New_Jersey
+   - String	: England
+* Aggregation, describes whether SPARQL attribute’s value contains one or more aggregation function such as COUNT, SUM, AVG, MIN, MAX, SAMPLE, GROUP_CONCAT, GROUPCONCAT, VECTOR_AGG, and COUNT DISTINCT. If it is the case, aggregation value will be true. Otherwise, it will be false.
+* Hybrid, describes whether it is required to do searching both Linked Data and textual data for an answer.  A hybrid question will have a SPARQL that contains phrase _**text:query**_ in it. If it is the case, its value will be true. Otherwise, it will be false.
+* Onlydbo, describes whether SPARQL attribute’s value does not contain some URI outside of DBpedia, for instance http://yago-knowledge.org/resource/yagoLegalActor. If it is the case, Onlydbo’s value will be set as true. Otherwise, it will be false.
+* Out of Scope, describes whether SPARQL query is not able to retrieve results from current SPARQL endpoint or the returned results are semantically incorrect. If there is a result (some result) from current endpoint and the result is semantically correct, Out of Scope value must be false. It will be true if there is no result exists or the result is not correct semantically.
+* Multilingual Keywords, This attribute should show keywords of the question in 11 different languages. English is the main language.
+* Multilingual Question, Like the keywords, question also should have translations in 10 languages. 
 
 
 
